@@ -1,86 +1,19 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Investimentos Wil</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Investimentos Wil</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--green:#00ef36;--bg:#f3f4f6;--dark:#222}*{box-sizing:border-box}body{margin:0;padding:20px;background:var(--bg);font-family:Arial,sans-serif;color:#171717}.wrap{max-width:1450px;margin:auto}.head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:14px}h1{font-size:22px;margin:0}.total{background:#202020;color:white;padding:12px 18px;border-radius:8px;min-width:235px;text-align:right}.total small{display:block;color:#ccc;font-size:11px;letter-spacing:.08em;margin-bottom:5px}#total{font-size:25px;color:var(--green);font-weight:bold;font-variant-numeric:tabular-nums}.hint{font-size:13px;color:#555;margin:0 0 12px}.scroll{overflow-x:auto;border:1px solid #aaa;border-radius:8px;background:#fff}table{border-collapse:collapse;width:100%;min-width:950px;table-layout:fixed}th{background:#111;color:#fff;padding:10px 4px;font-size:13px}td{background:#252525;color:var(--green);border:1px solid #555;padding:6px;height:39px}.cell{display:flex;align-items:center;justify-content:space-between;gap:4px;white-space:nowrap}.amount{font-size:12px;font-weight:bold;font-variant-numeric:tabular-nums}.amount.neg{color:#00e52a}.amount.pos{color:#43ff62}input[type=checkbox]{appearance:none;width:16px;height:16px;flex:0 0 16px;margin:0;border:2px solid var(--green);border-radius:2px;background:transparent;cursor:pointer;position:relative}input[type=checkbox]:checked{background:var(--green)}input[type=checkbox]:checked:after{content:"✓";position:absolute;color:#111;font-size:13px;font-weight:bold;left:1px;top:-2px}.toolbar{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}button{border:1px solid #bbb;border-radius:6px;padding:9px 13px;background:#fff;cursor:pointer;font-weight:600}button.primary{background:#171717;color:white;border-color:#171717}button:disabled{opacity:.55;cursor:wait}.panel{max-width:420px;margin:8vh auto;background:#fff;padding:24px;border:1px solid #ddd;border-radius:12px;box-shadow:0 5px 25px #0000000d}.panel h1{margin-bottom:8px}.panel p{color:#555;font-size:14px;line-height:1.5}.panel label{display:block;font-size:13px;font-weight:bold;margin:14px 0 5px}.panel input{width:100%;padding:11px;border:1px solid #bbb;border-radius:6px;font-size:15px}.panel button{width:100%;margin-top:12px}.muted{font-size:12px;color:#666}.msg{font-size:13px;line-height:1.5;margin-top:12px;white-space:pre-wrap}.hidden{display:none!important}.userbar{font-size:12px;color:#555}.status{font-size:12px;color:#555;margin-top:8px}@media(max-width:600px){body{padding:12px}h1{font-size:18px}.total{width:100%}.panel{margin:4vh auto;padding:18px}}
-</style>
-</head>
-<body>
-<section id="auth" class="panel">
-<h1>Investimentos Wil</h1><p>Acesse com seu e-mail e senha. Somente pessoas autorizadas pelo responsável conseguem visualizar e alterar os valores.</p>
-<label for="email">E-mail</label><input id="email" type="email" autocomplete="username" placeholder="seu@email.com">
-<label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres">
-<button class="primary" id="login">Entrar</button><button id="signup">Criar minha conta</button>
-<div id="authmsg" class="msg" role="status"></div>
-<p class="muted">A criação de conta não concede acesso automaticamente. O administrador precisa autorizar o e-mail no banco de dados.</p>
-</section>
-<main id="app" class="wrap hidden">
-<div class="head"><h1>INVESTIMENTO</h1><div class="total" aria-live="polite"><small>TOTAL DE VALORES POSITIVOS</small><div id="total">R$ 0,00</div></div></div>
-<p class="hint">Marque a caixa ao lado de um valor para torná-lo positivo. Somente valores maiores que zero entram no total.</p>
-<div class="userbar"><span id="signedin"></span> · <button id="logout">Sair</button> <span id="syncstatus" class="status">Conectando…</span></div>
-<div class="scroll"><table aria-label="Tabela de investimentos"><thead><tr><th colspan="12">INVESTIMENTO</th></tr></thead><tbody id="grid"></tbody></table></div>
-<div class="toolbar"><button id="clear">Desmarcar tudo</button><button id="all">Marcar tudo</button></div>
-<div id="appmsg" class="msg" role="status"></div>
-</main>
+*{box-sizing:border-box}body{margin:0;padding:20px;background:#f3f4f6;font-family:Arial,sans-serif;color:#171717}.wrap{max-width:1450px;margin:auto}.head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:14px}h1{font-size:22px;margin:0}.total{background:#202020;color:#fff;padding:12px 18px;border-radius:8px;min-width:235px;text-align:right}.total small{display:block;color:#ccc;font-size:11px;letter-spacing:.08em;margin-bottom:5px}#total{font-size:25px;color:#00ef36;font-weight:bold;font-variant-numeric:tabular-nums}.hint{font-size:13px;color:#555;margin:0 0 12px}.scroll{overflow-x:auto;border:1px solid #aaa;border-radius:8px;background:#fff}table{border-collapse:collapse;width:100%;min-width:950px;table-layout:fixed}th{background:#111;color:#fff;padding:10px 4px;font-size:13px}td{background:#252525;color:#00e52a;border:1px solid #555;padding:6px;height:39px}.cell{display:flex;align-items:center;justify-content:space-between;gap:4px;white-space:nowrap}.amount{font-size:12px;font-weight:bold;font-variant-numeric:tabular-nums}.pos{color:#43ff62}.neg{color:#00e52a}input[type=checkbox]{appearance:none;width:16px;height:16px;flex:0 0 16px;margin:0;border:2px solid #00ef36;border-radius:2px;background:transparent;cursor:pointer;position:relative}input[type=checkbox]:checked{background:#00ef36}input[type=checkbox]:checked:after{content:"✓";position:absolute;color:#111;font-size:13px;font-weight:bold;left:1px;top:-2px}.toolbar{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}button{border:1px solid #bbb;border-radius:6px;padding:9px 13px;background:#fff;cursor:pointer;font-weight:600}button.primary{background:#171717;color:white;border-color:#171717}button:disabled{opacity:.55;cursor:wait}.panel{max-width:420px;margin:8vh auto;background:#fff;padding:24px;border:1px solid #ddd;border-radius:12px;box-shadow:0 5px 25px #0000000d}.panel h1{margin-bottom:8px}.panel p{color:#555;font-size:14px;line-height:1.5}.panel label{display:block;font-size:13px;font-weight:bold;margin:14px 0 5px}.panel input{width:100%;padding:11px;border:1px solid #bbb;border-radius:6px;font-size:15px}.panel button{width:100%;margin-top:12px}.muted,.status{font-size:12px;color:#666}.msg{font-size:13px;line-height:1.5;margin-top:12px;white-space:pre-wrap}.hidden{display:none!important}.userbar{font-size:12px;color:#555;margin:8px 0}.status{margin-left:8px}@media(max-width:600px){body{padding:12px}h1{font-size:18px}.total{width:100%}.panel{margin:4vh auto;padding:18px}}
+</style></head><body>
+<section id="auth" class="panel"><h1>Investimentos Wil</h1><p>Entre com seu e-mail e senha. O administrador precisa autorizar seu e-mail antes de você poder visualizar ou alterar os valores.</p><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" placeholder="seu@email.com"><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres"><button class="primary" id="login">Entrar</button><button id="signup">Criar minha conta</button><div id="authmsg" class="msg" role="status"></div><p class="muted">Criar uma conta não concede acesso automaticamente. O responsável precisa liberar o e-mail.</p></section>
+<main id="app" class="wrap hidden"><div class="head"><h1>INVESTIMENTO</h1><div class="total"><small>TOTAL DE VALORES POSITIVOS</small><div id="total">R$ 0,00</div></div></div><p class="hint">Marque a caixa ao lado de um valor para torná-lo positivo. Somente valores maiores que zero entram no total.</p><div class="userbar"><span id="signedin"></span> · <button id="logout">Sair</button><span id="syncstatus" class="status">Conectando…</span></div><div class="scroll"><table aria-label="Tabela de investimentos"><thead><tr><th colspan="12">INVESTIMENTO</th></tr></thead><tbody id="grid"></tbody></table></div><div class="toolbar"><button id="clear">Desmarcar tudo</button><button id="all">Marcar tudo</button></div><div id="appmsg" class="msg" role="status"></div></main>
 <script>
-(() => {
- const SUPABASE_URL = 'https://hgezminifnyigcqtpcol.supabase.co';
- const SUPABASE_KEY = 'sb_publishable_jL9b2ar5Qn6eQjWtRTlyvw_RD1D4MoJ';
- const { createClient } = window.supabase;
- const db = createClient(SUPABASE_URL, SUPABASE_KEY);
- const authPanel=document.getElementById('auth'), app=document.getElementById('app');
- const authmsg=document.getElementById('authmsg'), appmsg=document.getElementById('appmsg');
- const statusEl=document.getElementById('syncstatus'), totalEl=document.getElementById('total');
- const items=new Map(); let channel=null; let busy=false;
- const money=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(n);
- const num=n=>Number(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
- const cellAmount=id=>id>=229&&id<=240?229:(id>=241?id-11:id);
- const say=(el,msg)=>el.textContent=msg;
- function drawTotal(){let total=0;for(const item of items.values()){const positive=item.is_positive; if(positive) total+=Number(item.amount);item.amountEl.textContent=positive?num(item.amount):'('+num(item.amount)+')';item.amountEl.className='amount '+(positive?'pos':'neg');item.checkbox.checked=positive;}totalEl.textContent=money(total);}
- function makeGrid(){
-  const body=document.getElementById('grid');body.innerHTML='';
-  for(let r=0;r<26;r++){const tr=document.createElement('tr');for(let c=0;c<12;c++){const id=r*12+c+1,td=document.createElement('td'),wrap=document.createElement('div'),amount=document.createElement('span'),cb=document.createElement('input');wrap.className='cell';amount.className='amount neg';amount.textContent='('+num(cellAmount(id))+')';cb.type='checkbox';cb.setAttribute('aria-label','Ativar valor '+money(id));cb.addEventListener('change',()=>setValue(id,cb.checked));wrap.append(amount,cb);td.append(wrap);tr.append(td);items.set(id,{id,amount:cellAmount(id),is_positive:false,amountEl:amount,checkbox:cb});}body.append(tr);}
- }
- async function loadCells(){
-  say(statusEl,'Carregando dados…');
-  const {data,error}=await db.from('investment_cells').select('cell_number,amount,is_positive').order('cell_number');
-  if(error){say(statusEl,'Falha ao carregar. Verifique se o SQL foi executado e se seu e-mail foi autorizado.');say(appmsg,error.message);return;}
-  if(data.length!==312){say(appmsg,'A tabela foi encontrada, mas não contém as 312 posições esperadas. Confira a configuração SQL.');}
-  for(const row of data){const item=items.get(row.cell_number);if(item){item.amount=Number(row.amount);item.is_positive=row.is_positive;}}
-  drawTotal();say(statusEl,'Sincronizado com a nuvem');
- }
- async function setValue(id,positive){
-  if(busy)return;const item=items.get(id);item.is_positive=positive;drawTotal();say(statusEl,'Salvando…');
-  const {error}=await db.from('investment_cells').update({is_positive:positive,updated_at:new Date().toISOString()}).eq('cell_number',id);
-  if(error){item.is_positive=!positive;drawTotal();say(statusEl,'Erro ao salvar');say(appmsg,error.message+' — confira se seu e-mail está autorizado.');}
-  else{say(statusEl,'Salvo na nuvem');say(appmsg,'');}
- }
- async function setAll(positive){
-  if(busy)return;busy=true;document.getElementById('all').disabled=true;document.getElementById('clear').disabled=true;
-  const {error}=await db.from('investment_cells').update({is_positive:positive,updated_at:new Date().toISOString()}).gt('cell_number',0);
-  if(error){say(appmsg,error.message);}else{for(const item of items.values())item.is_positive=positive;drawTotal();say(appmsg,'Alterações salvas na nuvem.');}
-  busy=false;document.getElementById('all').disabled=false;document.getElementById('clear').disabled=false;await loadCells();
- }
- function subscribe(){
-  if(channel)db.removeChannel(channel);
-  channel=db.channel('investment-cells-live').on('postgres_changes',{event:'*',schema:'public',table:'investment_cells'},payload=>{
-   const row=payload.new;if(row&&items.has(row.cell_number)){const item=items.get(row.cell_number);item.amount=Number(row.amount);item.is_positive=row.is_positive;drawTotal();say(statusEl,'Atualizado por outro usuário · sincronizado');}
-  }).subscribe();
- }
- async function showSession(session){
-  if(!session){authPanel.classList.remove('hidden');app.classList.add('hidden');if(channel){db.removeChannel(channel);channel=null;}return;}
-  authPanel.classList.add('hidden');app.classList.remove('hidden');document.getElementById('signedin').textContent='Conectado: '+session.user.email;
-  await loadCells();subscribe();
- }
- document.getElementById('login').onclick=async()=>{say(authmsg,'Entrando…');const {error}=await db.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value});say(authmsg,error?error.message:'Login realizado.');};
- document.getElementById('signup').onclick=async()=>{say(authmsg,'Criando conta…');const {data,error}=await db.auth.signUp({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value});say(authmsg,error?error.message:(data.session?'Conta criada.':'Conta criada. Verifique seu e-mail para confirmar o cadastro.'));};
- document.getElementById('logout').onclick=async()=>{await db.auth.signOut();};
- document.getElementById('clear').onclick=()=>setAll(false);document.getElementById('all').onclick=()=>setAll(true);
- makeGrid();db.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>showSession(session),0);});
- db.auth.getSession().then(({data})=>showSession(data.session));
-})();
-</script>
-</body></html>
+(()=>{const URL='https://hgezminifnyigcqtpcol.supabase.co',KEY='sb_publishable_jL9b2ar5Qn6eQjWtRTlyvw_RD1D4MoJ',db=window.supabase.createClient(URL,KEY),$=id=>document.getElementById(id),cells=new Map();let channel=null,busy=false;const money=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(n),fmt=n=>Number(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),msg=(id,s)=>$(id).textContent=s;
+function total(){let sum=0;for(const x of cells.values()){if(x.positive)sum+=x.amount;x.cb.checked=x.positive;x.amountEl.textContent=x.positive?fmt(x.amount):'('+fmt(x.amount)+')';x.amountEl.className='amount '+(x.positive?'pos':'neg')} $('total').textContent=money(sum)}
+function build(){for(let r=0;r<26;r++){const tr=document.createElement('tr');for(let c=0;c<12;c++){const id=r*12+c+1,td=document.createElement('td'),w=document.createElement('div'),a=document.createElement('span'),cb=document.createElement('input');w.className='cell';a.className='amount neg';a.textContent='('+fmt(id)+')';cb.type='checkbox';cb.setAttribute('aria-label','Ativar valor '+money(id));cb.addEventListener('change',()=>saveOne(id,cb.checked));w.append(a,cb);td.append(w);tr.append(td);cells.set(id,{id,amount:id,positive:false,amountEl:a,cb})}$('grid').append(tr)}}
+async function load(){msg('syncstatus','Carregando nuvem…');const {data,error}=await db.from('investment_cells').select('cell_number,amount,is_positive').order('cell_number');if(error){msg('syncstatus','Sem acesso aos dados');msg('appmsg',error.message+' Se já foi autorizado, saia e entre novamente.');return}for(const row of data){const x=cells.get(row.cell_number);if(x){x.amount=Number(row.amount);x.positive=row.is_positive}}total();msg('syncstatus','Sincronizado')}
+async function saveOne(id,value){const x=cells.get(id),old=x.positive;x.positive=value;total();msg('syncstatus','Salvando…');const {error}=await db.from('investment_cells').update({is_positive:value,updated_at:new Date().toISOString()}).eq('cell_number',id);if(error){x.positive=old;total();msg('syncstatus','Falha ao salvar');msg('appmsg',error.message)}else{msg('syncstatus','Salvo na nuvem');msg('appmsg','')}}
+async function setAll(value){if(busy)return;busy=true;$('all').disabled=$('clear').disabled=true;const {error}=await db.from('investment_cells').update({is_positive:value,updated_at:new Date().toISOString()}).gt('cell_number',0);if(error)msg('appmsg',error.message);else msg('appmsg','Alterações salvas na nuvem.');busy=false;$('all').disabled=$('clear').disabled=false;await load()}
+function live(){if(channel)db.removeChannel(channel);channel=db.channel('investment-live').on('postgres_changes',{event:'UPDATE',schema:'public',table:'investment_cells'},p=>{const row=p.new,x=cells.get(row.cell_number);if(x){x.amount=Number(row.amount);x.positive=row.is_positive;total();msg('syncstatus','Atualizado por outro usuário')}}).subscribe()}
+async function session(s){if(!s){$('auth').classList.remove('hidden');$('app').classList.add('hidden');if(channel){db.removeChannel(channel);channel=null}return}$('auth').classList.add('hidden');$('app').classList.remove('hidden');$('signedin').textContent='Conectado: '+s.user.email;await load();live()}
+$('login').onclick=async()=>{msg('authmsg','Entrando…');const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});msg('authmsg',error?error.message:'')};
+$('signup').onclick=async()=>{msg('authmsg','Criando conta…');const {data,error}=await db.auth.signUp({email:$('email').value.trim(),password:$('password').value});msg('authmsg',error?error.message:(data.session?'Conta criada.':'Conta criada. Confirme o e-mail recebido.'))};
+$('logout').onclick=()=>db.auth.signOut();$('clear').onclick=()=>setAll(false);$('all').onclick=()=>setAll(true);build();db.auth.onAuthStateChange((_e,s)=>setTimeout(()=>session(s),0));db.auth.getSession().then(({data})=>session(data.session))})();
+</script></body></html>
