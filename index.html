@@ -37,11 +37,12 @@
  const items=new Map(); let channel=null; let busy=false;
  const money=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(n);
  const num=n=>Number(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const cellAmount=id=>id>=229&&id<=240?229:(id>=241?id-11:id);
  const say=(el,msg)=>el.textContent=msg;
  function drawTotal(){let total=0;for(const item of items.values()){const positive=item.is_positive; if(positive) total+=Number(item.amount);item.amountEl.textContent=positive?num(item.amount):'('+num(item.amount)+')';item.amountEl.className='amount '+(positive?'pos':'neg');item.checkbox.checked=positive;}totalEl.textContent=money(total);}
  function makeGrid(){
   const body=document.getElementById('grid');body.innerHTML='';
-  for(let r=0;r<26;r++){const tr=document.createElement('tr');for(let c=0;c<12;c++){const id=r*12+c+1,td=document.createElement('td'),wrap=document.createElement('div'),amount=document.createElement('span'),cb=document.createElement('input');wrap.className='cell';amount.className='amount neg';amount.textContent='('+num(id)+')';cb.type='checkbox';cb.setAttribute('aria-label','Ativar valor '+money(id));cb.addEventListener('change',()=>setValue(id,cb.checked));wrap.append(amount,cb);td.append(wrap);tr.append(td);items.set(id,{id,amount:id,is_positive:false,amountEl:amount,checkbox:cb});}body.append(tr);}
+  for(let r=0;r<26;r++){const tr=document.createElement('tr');for(let c=0;c<12;c++){const id=r*12+c+1,td=document.createElement('td'),wrap=document.createElement('div'),amount=document.createElement('span'),cb=document.createElement('input');wrap.className='cell';amount.className='amount neg';amount.textContent='('+num(cellAmount(id))+')';cb.type='checkbox';cb.setAttribute('aria-label','Ativar valor '+money(id));cb.addEventListener('change',()=>setValue(id,cb.checked));wrap.append(amount,cb);td.append(wrap);tr.append(td);items.set(id,{id,amount:cellAmount(id),is_positive:false,amountEl:amount,checkbox:cb});}body.append(tr);}
  }
  async function loadCells(){
   say(statusEl,'Carregando dados…');
