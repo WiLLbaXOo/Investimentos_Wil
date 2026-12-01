@@ -15,12 +15,19 @@ create table if not exists public.investment_cells (
 );
 
 insert into public.investment_cells (cell_number, amount, is_positive)
-select n, n::numeric(12,2), false
+select n,
+       (case when n between 229 and 240 then 229 when n >= 241 then n - 11 else n end)::numeric(12,2),
+       false
 from generate_series(1,312) as n
 on conflict (cell_number) do nothing;
 
 alter table public.allowed_emails enable row level security;
 alter table public.investment_cells enable row level security;
+
+-- Permissões mínimas para o aplicativo: leitura e alteração apenas do estado marcado.
+revoke all on table public.investment_cells from anon, authenticated;
+grant select on table public.investment_cells to authenticated;
+grant update (is_positive, updated_at) on table public.investment_cells to authenticated;
 
 create or replace function public.is_investment_user()
 returns boolean
